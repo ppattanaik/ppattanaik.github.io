@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Punyadeepa Pattanaik: Pre-Silicon Design and Verification Engineer (4+ years, Intel Client SoCs) and M.Sc. Microelectronics and Chip Design student at TUM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Punyadeepa Pattanaik – Design Verification &amp; Chip Design">
+<meta property="og:description" content="Experience, trainings and projects in SoC verification, RISC-V, FPGA and SRAM design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
+<title>Punyadeepa Pattanaik – Design Verification &amp; Chip Design</title>
+<style>
+:root{--bg:#eaf4ff;--sf:#fff;--tx:#111;--mu:#5c5c66;--bd:#e3e3e8;--ac:#6d4aff;--as:#ece8ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#24242c;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#24242c;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+#bg,#fade{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;color:var(--mu);font-size:15px;align-items:center}
+nav a:hover{color:var(--ac)}
+#th{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:4px 10px;cursor:pointer}
+section{max-width:1000px;margin:0 auto;padding:70px 5vw 10px}
+h2{font-size:1.8rem;margin:0 0 8px}
+.sub{color:var(--mu);margin:0 0 24px}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:8px 0}
+.hero h1 span,.type{color:var(--ac)}
+.type{font-size:1.3rem;font-weight:600;min-height:2em}
+.type:after{content:"▍";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.hero p{max-width:600px;color:var(--mu)}
+.wave{display:inline-block;transform-origin:70% 70%;cursor:pointer}
+.wave.go{animation:wv 1.8s ease-in-out}
+@keyframes wv{0%,65%,100%{transform:rotate(0)}8%{transform:rotate(16deg)}20%{transform:rotate(-10deg)}32%{transform:rotate(16deg)}44%{transform:rotate(-6deg)}56%{transform:rotate(12deg)}}
+.btn{display:inline-block;padding:10px 20px;border:1px solid var(--bd);border-radius:999px;background:var(--sf);font-size:15px;margin:6px 8px 0 0}
+.btn.p,.btn:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.st{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:18px;text-align:center}
+.st b{display:block;font-size:2rem;color:var(--ac)}.st span{color:var(--mu);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.f{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.f.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:10px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:22px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.card.dim{opacity:.25}
+.card small{color:var(--ac);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.card h3{margin:6px 0 2px;font-size:1.15rem}.meta{color:var(--mu);font-size:13px}
+.more{max-height:0;overflow:hidden;transition:max-height .35s}
+.card.open .more{max-height:600px}
+.more ul{padding-left:18px;color:var(--mu);margin:12px 0 4px;font-size:15px}
+.tag{display:inline-block;margin:10px 6px 0 0;padding:3px 10px;background:var(--as);color:var(--ac);border-radius:999px;font-size:12px;cursor:pointer}
+.tag.hl{background:var(--ac);color:#fff}
+.hint{font-size:13px;color:var(--ac);margin-top:10px}
+.sram{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.sram svg{width:100%;max-width:100%}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+#out{margin-top:12px;font-family:ui-monospace,monospace;color:var(--mu);font-size:14px}
+footer{text-align:center;color:var(--mu);padding:60px 5vw 40px;font-size:14px}
+.card,.st,.sram{background:color-mix(in srgb,var(--sf) 22%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn:not(.p):not(:hover),.f:not(.on){background:color-mix(in srgb,var(--sf) 25%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tag:not(.hl){background:color-mix(in srgb,var(--as) 55%,transparent)}
+.btn,.f,.tag,nav a,#th{transition:background-color .3s ease,color .3s ease,border-color .3s ease,opacity .3s ease,transform .3s ease,-webkit-backdrop-filter .3s ease,backdrop-filter .3s ease}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,opacity .4s ease;animation:in .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.more{display:grid;grid-template-rows:0fr;max-height:none;overflow:visible;transition:grid-template-rows .4s ease}
+.card.open .more{grid-template-rows:1fr;max-height:none}
+.more>ul{min-height:0;overflow:hidden;margin:0;transition:margin .4s ease}
+.card.open .more>ul{margin:12px 0 4px}
+#q,#qb{transition:fill .4s ease}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:700px){.sram{grid-template-columns:1fr}nav ul{gap:12px;font-size:14px}}
+.card p{color:var(--mu);margin:8px 0 0;font-size:15px}
+.card.static{cursor:default}.card.static:hover{transform:none;border-color:var(--bd)}.card.static .tag{cursor:default;margin-top:8px}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fade" aria-hidden="true"></canvas>
+<nav><a href="#top"><b>Punyadeepa</b></a><ul><li><a href="#about">About</a></li><li><a href="#journey">Journey</a></li><li><a href="#sram">Try it</a></li><li><a href="#contact">Contact</a></li><li><button id="th" aria-label="Toggle theme">◐</button></li></ul></nav>
+
+<section class="hero" id="top">
+<div style="font-size:2rem"><span class="wave" id="wave" title="Wave back!">👋</span> Hey, I’m</div>
+<h1><span>Punyadeepa Pattanaik</span></h1>
+<div class="type" id="type"></div>
+<p>Pre-Silicon Design and Verification Engineer with 4+ years of SoC subsystem-level verification on Intel Client SoCs, now pursuing an M.Sc. in Microelectronics and Chip Design at TUM. Take a glimpse of my profile through my experience, trainings and projects below.</p>
+<div><a class="btn p" href="#journey">Explore my journey</a><a class="btn" href="#sram">Play with an SRAM cell</a></div>
+</section>
+
+<section><div class="stats">
+<div class="st"><b data-n="4" data-s="+">0</b><span>Years in Design Verification</span></div>
+<div class="st"><b data-n="7">0</b><span>Intel SoC variants supported</span></div>
+<div class="st"><b data-n="100" data-s="+">0</b><span>Students supported as TA</span></div>
+<div class="st"><b data-n="5">0</b><span>Hands-on projects</span></div></div></section>
+
+<section id="about"><h2>About me</h2><p class="sub">Electronics &amp; Communication Engineer turned chip designer: four years verifying Intel client SoCs, now deepening my silicon design skills at TUM.</p>
+<div class="grid">
+<div class="card static"><small>Education</small><h3>M.Sc. Microelectronics &amp; Chip Design</h3><div class="meta">Technical University of Munich (TUM) · 2026 – present</div></div>
+<div class="card static"><small>Education</small><h3>B.Tech (Hons.) Electronics &amp; Communication</h3><div class="meta">Silicon Institute of Technology, Bhubaneswar · 2017 – 2021</div><p>CGPA 8.91 / 10</p></div>
+<div class="card static"><small>Skills</small><h3>Toolbox</h3><div><span class="tag">SystemVerilog</span><span class="tag">Verilog</span><span class="tag">UVM</span><span class="tag">Bash</span><span class="tag">Perl</span><span class="tag">Synopsys VCS</span><span class="tag">Verdi</span><span class="tag">Vivado</span><span class="tag">Xilinx SDK</span><span class="tag">Makerchip</span><span class="tag">NGSPICE</span><span class="tag">Sue2</span><span class="tag">OpenSTA</span><span class="tag">OpenRAM</span></div></div>
+<div class="card static"><small>Beyond the lab</small><h3>Interests</h3><p>Trained Hindustani and Odissi classical vocalist, landscape photographer and poetry writer.</p><div class="meta">Languages: Odia, Hindi, English, Sanskrit (basic)</div></div>
+</div></section>
+
+<section id="journey">
+<h2>My Journey</h2>
+<p class="sub">Filter by type, click a card to expand it, or click a tool to see everywhere I used it.</p>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="sram">
+<h2>Try it: 6T SRAM cell</h2>
+<p class="sub">A nod to my SRAM work in MOSIS 0.5 μm. Toggle the wordline and bitlines to write and read.</p>
+<div class="sram">
+<svg viewBox="0 0 300 220" role="img" aria-label="6T SRAM cell diagram" font-family="monospace" font-size="12">
+<g stroke="currentColor" fill="none" stroke-width="2">
+<line x1="40" y1="20" x2="260" y2="20"/><line x1="40" y1="200" x2="260" y2="200"/>
+<rect x="100" y="70" width="40" height="80" rx="8" id="q" style="fill:var(--as)"/>
+<rect x="160" y="70" width="40" height="80" rx="8" id="qb" style="fill:var(--as)"/>
+<line x1="40" y1="20" x2="40" y2="200" stroke-dasharray="4 4"/><line x1="260" y1="20" x2="260" y2="200" stroke-dasharray="4 4"/>
+<line x1="150" y1="40" x2="150" y2="60" stroke-dasharray="3 3"/>
+<line x1="20" y1="110" x2="100" y2="110"/><line x1="200" y1="110" x2="280" y2="110"/></g>
+<g fill="currentColor"><text x="115" y="115" id="tq">Q=0</text><text x="170" y="115" id="tqb">Q̄=1</text>
+<text x="22" y="100">BL</text><text x="246" y="100">BL̄</text><text x="130" y="14">VDD</text><text x="130" y="216">GND</text></g>
+<text x="110" y="62" fill="currentColor" id="wl">WL: off</text>
+</svg>
+<div><div class="ctl">
+<button class="f" id="wl-b">Toggle WL</button><button class="f" id="b0">BL = 0</button><button class="f" id="b1">BL = 1</button></div>
+<div id="out">Hold state. Stored bit = 0</div></div>
+</div></section>
+
+<section id="contact" style="text-align:center"><h2>Let’s connect</h2><p class="sub">Open to internships, working student roles and collaborations in chip design &amp; verification.</p>
+<a class="btn p" href="mailto:punyadeepapattanaik.official@gmail.com">Say hello</a><a class="btn" href="https://www.linkedin.com/in/ppattanaik">LinkedIn</a><a class="btn" href="https://github.com/ppattanaik">GitHub</a></section>
+<footer>© <span id="y"></span> Punyadeepa Pattanaik · Munich, Germany</footer>
+
+<script>
+const D=[
+{t:"Experience",n:"Pre-Silicon Design and Verification Engineer",o:"Wipro Limited · Intel Client",d:"Jun 2021 – Nov 2025",b:["Developed and maintained SystemVerilog/UVM tests for USB subsystem validation on Intel Client SoCs","Enabled USB Save and Restore tests and validated USB across SoC-level IP integrations and product configurations","Developed and debugged SoC power-management tests: SX, S0ix, DX and PLL-related flows","Created verification plans and enhanced test cases to improve functional coverage and reuse","Supported Meteor Lake, Meteor Lake-M, Lunar Lake, Panther Lake, Wildcat Lake, Nova Lake and Razor Lake variants","Analyzed logs and waveforms and worked with design, architecture and validation teams to resolve issues","Automated test execution with Bash scripts, earning a Wipro letter of appreciation"],k:["SystemVerilog","UVM","VCS","Verdi","Bash","Perl"]},
+{t:"Experience",n:"Teaching Assistant (Part-Time)",o:"VLSI System Design (VSD)",d:"Apr 2024 – Dec 2024",b:["Supported RISC-V Architecture and Embedded Systems courses for 100+ students across cohorts","Evaluated assignments and mentored students in Verilog design, RISC-V integration and hardware-software co-design","Built a garbage disposal system and a gesture-controlled switch on the VSD Squadron Mini RISC-V board","Performed hardware fault analysis, system-level testing and debugging to improve prototype reliability"],k:["RISC-V","Verilog","Embedded"]},
+{t:"Training",n:"CMOS SRAM IP Design in 0.5 μm CMOS",o:"SIT Bhubaneswar",d:"3 months",b:["Designed, laid out and characterized a compact 6T SRAM cell","Estimated read/write timing in Spice using a fast single-6T parasitic model","Designed decoder, drivers and sense amplifier","Generated a 1k×32-bit SRAM with the open-source OpenRAM compiler"],k:["NgSpice","Sue2","OpenRAM","CppSim"]},
+{t:"Training",n:"Foundation of VLSI Design",o:"VLSI Expert",d:"5 months",b:["CMOS fundamentals: MOS structure, static and dynamic inverter characteristics","Digital design basics: combinational circuits, D-latch, D-flip flop","Standard cell basics (height, track) and LIB and LEF files","STA: cell, net and transition delay, propagation delay, setup and hold","Analyzed timing reports using OpenSTA"],k:["OpenSTA","STA","Standard Cells"]},
+{t:"Training",n:"RISC-V to FPGA: From Design to Prototype",o:"VSD",d:"2 weeks",b:["Designed a custom RISC-V core using TL-Verilog and Makerchip","Followed the RTL-to-FPGA implementation flow","Prototyped the core on a cloud-based FPGA platform"],k:["TL-Verilog","Makerchip","FPGA","RISC-V"]},
+{t:"Project",n:"Ultra-Low-Power RISC-V Core for Microcontrollers",o:"SIT Bhubaneswar",d:"6 months",b:["Integrated and configured the Zero-Riscy core within the PULPino platform","Configured the PULP toolchain, generated and synthesized the RTL","Produced an FPGA bitstream, deployed the design and ran application programs to validate it"],k:["ModelSim","Vivado","Xilinx SDK","FPGA","RISC-V"]},
+{t:"Project",n:"RISC-V-Based Garbage Disposal System",o:"VSD",d:"1 month",b:["Interfaced an HC-SR04 ultrasonic sensor and an L298N motor driver with the VSD Squadron Mini board","Ran peripheral- and supply-level fault injection, then modified the hardware to mitigate the failure modes"],k:["RISC-V","Embedded","Fault Injection"],l:"https://github.com/ppattanaik/VSD_SquadronMini_Internship",ll:"Project repository"},
+{t:"Project",n:"Comparative Study of 6T, 8T and 9T SRAM Cells",o:"SIT Bhubaneswar",d:"2 months",b:["Compared read/write noise margin, read/write delay, layout and parasitic capacitance","Analyzed intrinsic parameter fluctuations through corner and statistical simulations","Designed and characterized in 0.5 μm CMOS"],k:["NgSpice","Sue2"]},
+{t:"Project",n:"Farmodictor: Efficient Crop Prediction System",o:"SIT Bhubaneswar",d:"6 months",b:["Interfaced a digital colour sensor with a NodeMCU board","Built a custom motor mechanism with an L293D driver on Arduino Uno","Programmed the device in the Arduino IDE"],k:["Arduino","NodeMCU","Embedded"],l:"https://www.youtube.com/watch?v=syP9hNUyVgw",ll:"Prototype presentation"},
+{t:"Project",n:"Automated Railway Crossing",o:"SIT Bhubaneswar",d:"4 months",b:["Interfaced digital IR sensors and gear motors with a customized microcontroller board","Programmed an 8051-based Atmel AT89S52 using Keil"],k:["8051","Keil","Embedded"],l:"https://www.youtube.com/watch?v=N454-7bwnFg",ll:"Demo video"},
+{t:"Achievement",n:"Letter of Appreciation",o:"Wipro Limited",d:"Aug 2022",b:["Recognized for scripts that automated test execution for the entire project"],k:[]},
+{t:"Achievement",n:"Hackathons & Competitions",o:"Multiple",d:"2020 – 2021",b:["Winner, Global Innovation Drive 1.0","Runner-up: Empowering Youth Hackathon 2020, National Innovation Contest 2020, IoT & Embedded Systems Project Competition and Skill Lab Competition","Represented SIT in the hardware track at Smart India Hackathon 2020 and the Chhatra Vishwakarma Awards 2020"],k:[]},
+{t:"Achievement",n:"Founder, Krishi Sahyogi",o:"Entrepreneurship",d:"Extracurricular",b:["Founded Krishi Sahyogi and developed a portable soil-nutrient analysis prototype"],k:[]}];
+const grid=document.getElementById('grid'),bar=document.getElementById('bar');let ft="All",tool=null;
+["All","Experience","Training","Project","Achievement"].forEach(x=>{const b=document.createElement('button');b.className='f'+(x==="All"?' on':'');b.textContent=x;b.onclick=()=>{ft=x;tool=null;[...bar.children].forEach(c=>c.classList.toggle('on',c===b));render()};bar.appendChild(b)});
+function render(){grid.innerHTML="";D.forEach(p=>{if(ft!=="All"&&p.t!==ft)return;
+const c=document.createElement('div');c.className='card'+(tool&&!p.k.includes(tool)?' dim':'');c._k=p.k;
+c.innerHTML=`<small>${p.t}</small><h3>${p.n}</h3><div class="meta">${p.o} · ${p.d}</div><div class="more"><ul>${p.b.map(x=>`<li>${x}</li>`).join("")}${p.l?`<li><a href="${p.l}" target="_blank" rel="noopener" style="color:var(--ac);text-decoration:underline">${p.ll}</a></li>`:""}</ul></div><div>${p.k.map(k=>`<span class="tag${k===tool?' hl':''}" data-k="${k}">${k}</span>`).join("")}</div><div class="hint">Click to expand ▾</div>`;
+c.onclick=e=>{if(e.target.closest('a'))return;if(e.target.dataset.k){tool=tool===e.target.dataset.k?null:e.target.dataset.k;sync();return}c.classList.toggle('open');c.querySelector('.hint').textContent=c.classList.contains('open')?'Collapse ▴':'Click to expand ▾'};
+grid.appendChild(c)})}
+render();
+function sync(){[...grid.children].forEach(c=>{c.classList.toggle('dim',!!tool&&!c._k.includes(tool));c.querySelectorAll('.tag').forEach(t=>t.classList.toggle('hl',t.dataset.k===tool))})}
+// typing
+const R=["Pre-Silicon Design and Verification Engineer","SoC & USB Subsystem Verification","M.Sc. Chip Design @ TUM","RISC-V & SRAM Enthusiast"];let ri=0,ci=0,del=false;const te=document.getElementById('type');
+(function tick(){const w=R[ri];te.textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}if(del&&ci===0){del=false;ri=(ri+1)%R.length}ci+=del?-1:1;setTimeout(tick,del?50:95)})();
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n;let i=0;const st=Math.ceil(n/18),t=setInterval(()=>{i=Math.min(n,i+st);el.textContent=i+(i===n?(el.dataset.s||""):"");if(i>=n)clearInterval(t)},70)}));
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+// SRAM
+let Q=0,WL=false;const $=id=>document.getElementById(id);
+function upd(m){$('tq').textContent='Q='+Q;$('tqb').textContent='Q̄='+(1-Q);$('wl').textContent='WL: '+(WL?'ON':'off');
+$('q').style.fill=Q?'var(--ac)':'var(--as)';$('qb').style.fill=Q?'var(--as)':'var(--ac)';$('out').textContent=m}
+$('wl-b').onclick=()=>{WL=!WL;upd(WL?'Access transistors on. Cell is readable: BL reads '+Q:'Hold state. Stored bit = '+Q)};
+[0,1].forEach(v=>$('b'+v).onclick=()=>{if(!WL)return upd('WL is off. Turn it on to write.');Q=v;upd('Write '+v+' complete. Stored bit = '+Q)});
+// theme
+$('th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark',f=()=>{r.dataset.theme=d?'light':'dark'};document.startViewTransition?document.startViewTransition(f):f()};
+// circuit board background
+(()=>{const cv=$('bg'),cx=cv.getContext('2d'),G=44,R=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,paths,chips,st,dark,pulses=[],last=0,nextP=0,lw=0;
+const rnd=Math.random,col=a=>dark?`rgba(110,170,255,${a})`:`rgba(20,90,200,${Math.min(1,a*1.8)})`;
+function build(){const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;lw=W;dark=getComputedStyle(document.documentElement).colorScheme==='dark';
+cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);paths=[];chips=[];pulses=[];
+const cols=Math.ceil(W/G),rows=Math.ceil(H/G),n=Math.floor(cols*rows*.17);
+for(let i=0;i<n;i++){let x=Math.floor(rnd()*cols)*G,y=Math.floor(rnd()*rows)*G,d=Math.floor(rnd()*8),p=[[x,y]],L=[0],t=0;
+for(let s=0,k=3+Math.floor(rnd()*4);s<k;s++){if(rnd()<.45)d=(d+(rnd()<.5?1:7))%8;const l=1+Math.floor(rnd()*3),dx=R[d][0]*G*l,dy=R[d][1]*G*l;x+=dx;y+=dy;t+=Math.hypot(dx,dy);p.push([x,y]);L.push(t)}
+paths.push({p,L,len:t})}
+for(let i=0;i<Math.max(3,n/14);i++)chips.push([Math.floor(rnd()*cols)*G,Math.floor(rnd()*rows)*G]);
+st=document.createElement('canvas');st.width=cv.width;st.height=cv.height;const s=st.getContext('2d');s.setTransform(dpr,0,0,dpr,0,0);s.lineJoin='round';
+s.strokeStyle=col(dark?.16:.19);s.lineWidth=1.8;
+paths.forEach(({p})=>{s.beginPath();p.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.stroke();[p[0],p[p.length-1]].forEach(([x,y])=>{s.beginPath();s.arc(x,y,3.5,0,7);s.stroke()})});
+chips.forEach(([x,y])=>{s.strokeRect(x,y,G*1.5,G*1.5);for(let k=1;k<4;k++){const o=k*G*.37;[[x+o,y-6,x+o,y],[x+o,y+G*1.5,x+o,y+G*1.5+6],[x-6,y+o,x,y+o],[x+G*1.5,y+o,x+G*1.5+6,y+o]].forEach(([a,b,c,d])=>{s.beginPath();s.moveTo(a,b);s.lineTo(c,d);s.stroke()})}})}
+function at(P,d){let i=1;while(i<P.L.length-1&&P.L[i]<d)i++;const a=P.p[i-1],b=P.p[i],t=Math.max(0,Math.min(1,(d-P.L[i-1])/(P.L[i]-P.L[i-1])));return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+if((getComputedStyle(document.documentElement).colorScheme==='dark')!==dark)build();
+cx.clearRect(0,0,W,H);cx.drawImage(st,0,0,W,H);if(rm)return;
+if(ts>nextP&&pulses.length<10&&paths.length){pulses.push({P:paths[Math.floor(rnd()*paths.length)],d:0});nextP=ts+400+rnd()*800}
+pulses=pulses.filter(u=>{u.d+=dt*200;return u.d<u.P.len+80});
+pulses.forEach(u=>{const tr=80;for(let k=0;k<tr;k+=5){const a=u.d-k,b=u.d-k-5;if(a<0||b>u.P.len)continue;const A=at(u.P,Math.min(a,u.P.len)),B=at(u.P,Math.max(0,Math.min(b,u.P.len)));cx.strokeStyle=col(.46*(1-k/tr));cx.lineWidth=2;cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke()}
+if(u.d<=u.P.len){const[x,y]=at(u.P,u.d),g=cx.createRadialGradient(x,y,0,x,y,12);g.addColorStop(0,col(.6));g.addColorStop(1,col(0));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,12,0,7);cx.fill()}})}
+build();requestAnimationFrame(frame);addEventListener('resize',()=>{if(innerWidth!==lw)build()})})();
+// adaptive clearing behind text
+(()=>{const cv=$('fade'),cx=cv.getContext('2d'),SK='.card,.st,.sram,.btn,.f,.bar,nav,svg,canvas,script,style',O=5000;
+let W,H,dpr,need=1,until=0,bg='';
+const mark=()=>{until=performance.now()+800};
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);need=1}
+function rects(){const out=[],r=document.createRange(),w=document.createTreeWalker(document.body,5,{acceptNode:n=>n.nodeType===1?(n.matches(SK)?2:3):(n.nodeValue.trim()?1:3)});
+for(let n;n=w.nextNode();){r.selectNodeContents(n);for(const b of r.getClientRects())if(b.width&&b.bottom>-60&&b.top<H+60)out.push(b)}return out}
+function draw(){cx.clearRect(0,0,W,H);cx.fillStyle=cx.shadowColor=bg;cx.shadowBlur=22*dpr;cx.shadowOffsetX=O*dpr;
+for(const b of rects())cx.fillRect(b.left-10-O,b.top-8,b.width+20,b.height+16);cx.shadowColor='transparent'}
+size();addEventListener('resize',size);addEventListener('scroll',mark,{passive:true});addEventListener('load',mark);
+new MutationObserver(mark).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style']});
+(function loop(){requestAnimationFrame(loop);const c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(c!==bg){bg=c;need=1}
+if(need||performance.now()<until){need=0;draw()}})()})();
+// occasional wave
+(()=>{const w=$('wave');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const go=()=>{w.classList.remove('go');void w.offsetWidth;w.classList.add('go')};
+w.onmouseenter=w.onclick=go;setTimeout(function loop(){go();setTimeout(loop,2000)},1200)})();
+$('y').textContent=new Date().getFullYear();
+</script></body></html>
