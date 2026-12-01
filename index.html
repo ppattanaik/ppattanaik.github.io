@@ -8,16 +8,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
 <title>Punyadeepa Pattanaik – Design Verification &amp; Chip Design</title>
 <style>
-:root{--bg:#eaf4ff;--sf:#fff;--tx:#111;--mu:#5c5c66;--bd:#e3e3e8;--ac:#6d4aff;--as:#ece8ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#24242c;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#24242c;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}
+:root{--bg:#eaf4ff;--sf:#fff;--tx:#08080c;--mu:#2f2f3a;--bd:#8da6c8;--ac:#6d4aff;--as:#ece8ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#4a5068;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--sf:#101014;--tx:#f2f2f5;--mu:#9a9aa6;--bd:#4a5068;--ac:#9d86ff;--as:#1d1833;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit;text-decoration:none}
 #bg,#fade{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;color:var(--mu);font-size:15px;align-items:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:center;align-items:center;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--bd)}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;list-style:none;margin:0;padding:0;color:var(--mu);font-size:15px;align-items:center}
 nav a:hover{color:var(--ac)}
 #th{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:4px 10px;cursor:pointer}
 section{max-width:1000px;margin:0 auto;padding:70px 5vw 10px}
@@ -72,11 +72,41 @@ footer{text-align:center;color:var(--mu);padding:60px 5vw 40px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:700px){.sram{grid-template-columns:1fr}nav ul{gap:12px;font-size:14px}}
 .card p{color:var(--mu);margin:8px 0 0;font-size:15px}
+.card,.st,.sram,.btn,.f{border-width:1.5px}
+.tag{border:1px solid color-mix(in srgb,var(--ac) 55%,transparent)}
+.tag.hl{border-color:var(--ac)}
 .card.static{cursor:default}.card.static:hover{transform:none;border-color:var(--bd)}.card.static .tag{cursor:default;margin-top:8px}
+.sram.sx{display:block;overflow:hidden}
+.stage{display:grid}.stage>div{grid-area:1/1;transform-origin:57% 50%;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+#cell{opacity:0;visibility:hidden;transform:scale(.7)}
+.stage.open #blk{opacity:0;visibility:hidden;transform:scale(1.6)}
+.stage.open #cell{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}
+.stage:not(.open) #blk{visibility:visible;transition-delay:0s}
+.stage svg{display:block;width:100%;height:auto}
+.bk{cursor:pointer;outline:none}
+.bk rect{fill:color-mix(in srgb,var(--ac) 9%,transparent);stroke:var(--bd);stroke-width:1.5;transition:stroke .2s,fill .2s}
+.bk:hover rect,.bk:focus-visible rect{stroke:var(--ac);fill:color-mix(in srgb,var(--ac) 18%,transparent)}
+.bk text{fill:var(--tx);font:600 13px system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--sf);stroke-width:4px;stroke-linejoin:round}
+.bk .s{font-weight:400;font-size:12px;fill:var(--mu)}
+.bk .hint{fill:var(--ac);font-size:12px;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+.ar{fill:none;stroke:var(--mu);stroke-width:1.6}
+.at{fill:var(--mu);font:12px ui-monospace,monospace;text-anchor:middle}
+.net{fill:none;stroke:var(--mu);stroke-width:2.2;stroke-linejoin:round;transition:stroke .3s}
+.net.hi{stroke:var(--ac)}.net.mid{stroke:#e8a317}.net.rail{stroke:var(--tx)}
+.tr{fill:none;stroke:var(--mu);stroke-width:2;opacity:.5;transition:stroke .3s,opacity .3s}
+.tr.on{stroke:var(--ac);opacity:1}
+.lb{font:12px ui-monospace,monospace;fill:var(--mu)}.lb.v{fill:var(--tx);font-weight:700}
+.dot{fill:var(--tx)}
+.stage .ctl{margin-top:12px}
+.cap{min-height:3.2em;margin:12px 0 0;color:var(--mu);font-size:15px}
+.bar{fill:none;stroke:var(--mu);stroke-width:1.2}
+.fb{fill:var(--ac);transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s ease,fill .3s}.fb.mid{fill:#e8a317}
+
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <canvas id="fade" aria-hidden="true"></canvas>
-<nav><a href="#top"><b>Punyadeepa</b></a><ul><li><a href="#about">About</a></li><li><a href="#journey">Journey</a></li><li><a href="#sram">Try it</a></li><li><a href="#contact">Contact</a></li><li><button id="th" aria-label="Toggle theme">◐</button></li></ul></nav>
+<nav><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#journey">Journey</a></li><li><a href="#sram">Try it</a></li><li><a href="#contact">Contact</a></li><li><button id="th" aria-label="Toggle theme">◐</button></li></ul></nav>
 
 <section class="hero" id="top">
 <div style="font-size:2rem"><span class="wave" id="wave" title="Wave back!">👋</span> Hey, I’m</div>
@@ -107,26 +137,8 @@ footer{text-align:center;color:var(--mu);padding:60px 5vw 40px;font-size:14px}
 <div class="grid" id="grid"></div>
 </section>
 
-<section id="sram">
-<h2>Try it: 6T SRAM cell</h2>
-<p class="sub">A nod to my SRAM work in MOSIS 0.5 μm. Toggle the wordline and bitlines to write and read.</p>
-<div class="sram">
-<svg viewBox="0 0 300 220" role="img" aria-label="6T SRAM cell diagram" font-family="monospace" font-size="12">
-<g stroke="currentColor" fill="none" stroke-width="2">
-<line x1="40" y1="20" x2="260" y2="20"/><line x1="40" y1="200" x2="260" y2="200"/>
-<rect x="100" y="70" width="40" height="80" rx="8" id="q" style="fill:var(--as)"/>
-<rect x="160" y="70" width="40" height="80" rx="8" id="qb" style="fill:var(--as)"/>
-<line x1="40" y1="20" x2="40" y2="200" stroke-dasharray="4 4"/><line x1="260" y1="20" x2="260" y2="200" stroke-dasharray="4 4"/>
-<line x1="150" y1="40" x2="150" y2="60" stroke-dasharray="3 3"/>
-<line x1="20" y1="110" x2="100" y2="110"/><line x1="200" y1="110" x2="280" y2="110"/></g>
-<g fill="currentColor"><text x="115" y="115" id="tq">Q=0</text><text x="170" y="115" id="tqb">Q̄=1</text>
-<text x="22" y="100">BL</text><text x="246" y="100">BL̄</text><text x="130" y="14">VDD</text><text x="130" y="216">GND</text></g>
-<text x="110" y="62" fill="currentColor" id="wl">WL: off</text>
-</svg>
-<div><div class="ctl">
-<button class="f" id="wl-b">Toggle WL</button><button class="f" id="b0">BL = 0</button><button class="f" id="b1">BL = 1</button></div>
-<div id="out">Hold state. Stored bit = 0</div></div>
-</div></section>
+<section id="sram"><h2>Try it: SRAM circuit</h2><p class="sub">Click the bit-cell array to zoom into a 6T cell, then drive the wordline and bitlines to write and read it.</p>
+<div class="sram sx"><div class="stage" id="stage"><div id="blk"></div><div id="cell"></div></div></div></section>
 
 <section id="contact" style="text-align:center"><h2>Let’s connect</h2><p class="sub">Open to internships, working student roles and collaborations in chip design &amp; verification.</p>
 <a class="btn p" href="mailto:punyadeepapattanaik.official@gmail.com">Say hello</a><a class="btn" href="https://www.linkedin.com/in/ppattanaik">LinkedIn</a><a class="btn" href="https://github.com/ppattanaik">GitHub</a></section>
@@ -163,11 +175,49 @@ const R=["Pre-Silicon Design and Verification Engineer","SoC & USB Subsystem Ver
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n;let i=0;const st=Math.ceil(n/18),t=setInterval(()=>{i=Math.min(n,i+st);el.textContent=i+(i===n?(el.dataset.s||""):"");if(i>=n)clearInterval(t)},70)}));
 document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
 // SRAM
-let Q=0,WL=false;const $=id=>document.getElementById(id);
-function upd(m){$('tq').textContent='Q='+Q;$('tqb').textContent='Q̄='+(1-Q);$('wl').textContent='WL: '+(WL?'ON':'off');
-$('q').style.fill=Q?'var(--ac)':'var(--as)';$('qb').style.fill=Q?'var(--as)':'var(--ac)';$('out').textContent=m}
-$('wl-b').onclick=()=>{WL=!WL;upd(WL?'Access transistors on. Cell is readable: BL reads '+Q:'Hold state. Stored bit = '+Q)};
-[0,1].forEach(v=>$('b'+v).onclick=()=>{if(!WL)return upd('WL is off. Turn it on to write.');Q=v;upd('Write '+v+' complete. Stored bit = '+Q)});
+const $=id=>document.getElementById(id);
+(()=>{
+const T=(id,t,x,y,r,m,lab,lx,ly)=>`<g id="${id}" class="tr" transform="translate(${x} ${y}) rotate(${r}) scale(${m?-1:1} 1)"><path d="M-8-12V12M-3-12V12M-3-9H10V-24M-3 9H10V24M-24 0H-${t==='p'?14:8}"/>${t==='p'?'<circle cx="-11" cy="0" r="3"/>':''}</g><text class="lb" x="${lx}" y="${ly}">${lab}</text>`;
+const W=(n,d)=>`<path class="net${n?'':' rail'}" ${n?`data-n="${n}" `:''}d="${d}"/>`;
+const dots=[[230,135],[296,135],[230,165],[330,195],[264,195],[330,165],[100,165],[460,165]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('');
+$('blk').innerHTML=`<svg viewBox="0 0 560 330" role="img" aria-label="SRAM macro block diagram" style="color:var(--mu)"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><pattern id="gp" width="30" height="26" patternUnits="userSpaceOnUse"><path d="M30 0V26M0 26H30" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/></pattern></defs>
+<g class="ar"><path d="M75 268V232" marker-end="url(#ah)"/><path d="M130 165H168" marker-end="url(#ah)"/><path d="M320 82V98" marker-end="url(#ah)"/><path d="M320 232V248" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M320 292V312" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M132 60H168" stroke-dasharray="4 3" marker-end="url(#ah)"/></g>
+<text class="at" x="75" y="284">ADDR[9:0]</text><text class="at" x="149" y="156">WL</text><text class="at" x="320" y="326">DIN / DOUT [31:0]</text><text class="at" x="372" y="244">BL / BLB</text>
+<g class="bk" tabindex="0" role="button" data-b="ctl"><rect x="20" y="40" width="110" height="40" rx="8"/><text x="75" y="64">Control</text></g>
+<g class="bk" tabindex="0" role="button" data-b="dec"><rect x="20" y="100" width="110" height="130" rx="8"/><text x="75" y="160">Row decoder</text><text class="s" x="75" y="178">+ WL drivers</text></g>
+<g class="bk" tabindex="0" role="button" data-b="pre"><rect x="170" y="40" width="300" height="40" rx="8"/><text x="320" y="64">Precharge</text></g>
+<g class="bk" tabindex="0" role="button" aria-label="Open the bit-cell array" data-b="arr"><rect x="170" y="100" width="300" height="130" rx="8"/><rect x="171" y="101" width="298" height="128" rx="7" style="fill:url(#gp);stroke:none;pointer-events:none"/><text x="320" y="150">Bit-cell array</text><text class="s" x="320" y="170">1k × 32 · 6T cells</text><text class="hint" x="320" y="206">Click to open ▸</text></g>
+<g class="bk" tabindex="0" role="button" data-b="io"><rect x="170" y="250" width="300" height="40" rx="8"/><text x="320" y="274">Mux · Sense amp · Write driver</text></g></svg>
+<p class="cap" id="cap">Click any block to see what it does. Click the bit-cell array to open it up.</p>`;
+$('cell').innerHTML=`<svg viewBox="-10 0 580 444" role="img" aria-label="6T SRAM cell with precharge circuit and bitline capacitors">
+${W('','M100 18H460M100 18V32M460 18V32')}${W('PRE','M134 56H426M280 56V80')}${W('BL','M256 114H100')}${W('BLB','M304 114H460')}
+${T('p1','p',110,56,0,1,'P1',66,62)}${T('p2','p',450,56,0,0,'P2',478,62)}${T('p3','p',280,104,90,0,'P3',314,100)}
+<g class="dot"><circle cx="100" cy="114" r="3"/><circle cx="460" cy="114" r="3"/><circle cx="280" cy="56" r="3"/></g>
+<text class="lb" x="280" y="12" text-anchor="middle">VDD</text><text class="lb" x="190" y="50" text-anchor="middle" style="text-decoration:overline">PRE</text>
+<g transform="translate(0 120)">
+${W('','M230 44H330M230 44V60M330 44V60M230 292H330M230 292V270M330 292V270')}${W('Q','M230 108V222M184 165H230M230 135H259a5 5 0 0 1 10 0H296M296 84V246')}${W('QB','M330 108V222M376 165H330M330 195H301a5 5 0 0 0-10 0H264M264 84V246')}${W('BL','M100 -40V300M100 165H136M100 236H50V254M38 254H62')}${W('BLB','M460 -40V300M460 165H424M460 236H510V254M498 254H522')}${W('WL','M160 131V20H400V131')}${W('','M38 262H62M50 262V280M40 280H60M44 285H56M48 290H52M498 262H522M510 262V280M500 280H520M504 285H516M508 290H512')}
+${T('m3','p',240,84,0,1,'M3',186,88)}${T('m1','n',240,246,0,1,'M1',186,250)}${T('m4','p',320,84,0,0,'M4',356,88)}${T('m2','n',320,246,0,0,'M2',356,250)}${T('m5','n',160,155,90,0,'M5',140,196)}${T('m6','n',400,155,90,0,'M6',380,196)}
+<g class="dot">${dots}<circle cx="100" cy="236" r="3"/><circle cx="460" cy="236" r="3"/></g>
+<rect class="bar" x="72" y="248" width="8" height="34" rx="2"/><rect class="fb" id="fbl" x="72" y="248" width="8" height="34" rx="2"/><rect class="bar" x="480" y="248" width="8" height="34" rx="2"/><rect class="fb" id="fbb" x="480" y="248" width="8" height="34" rx="2"/>
+<text class="lb" x="264" y="36" text-anchor="middle">VDD</text><text class="lb" x="264" y="312" text-anchor="middle">GND</text><text class="lb" x="92" y="32" text-anchor="end">BL</text><text class="lb" x="468" y="32">BLB</text><text class="lb" x="280" y="14" text-anchor="middle">WL</text><text class="lb" x="50" y="312" text-anchor="middle">C_BL</text><text class="lb" x="510" y="312" text-anchor="middle">C_BLB</text>
+<text class="lb v" id="tq" x="222" y="190" text-anchor="end"></text><text class="lb v" id="tqb" x="338" y="190"></text></g></svg>
+<div class="ctl"><button class="f" id="wlb"></button><button class="f" id="pre">Precharge</button><button class="f" id="rd">Read</button><button class="f" id="d1">Write 1</button><button class="f" id="d0">Write 0</button><button class="f" id="back">◂ Back to blocks</button></div><p class="cap" id="out"></p>`;
+const D={ctl:'Control logic: generates the internal timing from the clock, write enable and chip select.',dec:'Row decoder and wordline drivers: decode the row address and raise exactly one wordline.',pre:'Precharge: PMOS devices pull both bitlines, and their capacitance, up to VDD before each access.',io:'Column mux, sense amplifier and write driver: pick the column, amplify the small bitline difference on a read, and drive the bitlines hard on a write.'};
+$('blk').querySelectorAll('.bk').forEach(g=>{const b=g.dataset.b,go=()=>b==='arr'?$('stage').classList.add('open'):$('cap').textContent=D[b];g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+const S={Q:0,wl:0,dr:'pre'},c=$('cell');
+function draw(){const q=S.Q,qb=1-q,pr=S.dr==='pre'||S.dr==='rd',bl=pr?1:+S.dr,blb=pr?1:1-bl,L={Q:q,QB:qb,BL:bl,BLB:blb,WL:S.wl,PRE:S.dr==='pre'?0:1},mid=S.wl&&S.dr==='rd'?(q?'BLB':'BL'):'';
+c.querySelectorAll('[data-n]').forEach(e=>{const n=e.dataset.n;e.classList.toggle('mid',n===mid);e.classList.toggle('hi',!!L[n]&&n!==mid)});
+[['fbl','BL'],['fbb','BLB']].forEach(([i,n])=>{const e=$(i);e.style.transform='scaleY('+(n===mid?.5:L[n]?1:0)+')';e.classList.toggle('mid',n===mid)});
+const pc=S.dr==='pre',on={m1:qb,m2:q,m3:!qb,m4:!q,m5:S.wl,m6:S.wl,p1:pc,p2:pc,p3:pc};for(const k in on)$(k).classList.toggle('on',!!on[k]);
+$('tq').textContent='Q = '+q;$('tqb').textContent='QB = '+qb;$('wlb').textContent='Wordline: '+(S.wl?'ON':'OFF');$('wlb').classList.toggle('on',!!S.wl);
+[['pre','pre'],['rd','rd'],['d1','1'],['d0','0']].forEach(([i,v])=>$(i).classList.toggle('on',S.dr===v));
+$('out').textContent=!S.wl?(S.dr==='pre'?'Precharge: the active-low PRE signal is 0, so P1 and P2 (plus equalizer P3) charge C_BL and C_BLB to VDD. WL is off, so the cell holds Q = '+q+'.':S.dr==='rd'?'Read, but WL is still off: precharge is off, so the bitlines float and C_BL and C_BLB keep their charge. Q = '+q+'.':'The bitlines are driven, but WL is off, so M5 and M6 isolate the cell. Nothing is written. Q = '+q+'.'):S.dr==='pre'?'Precharge with WL on: P1 and P2 hold both bitlines at VDD, so the cell just holds Q = '+q+'. In a real read, precharge switches off before WL rises.':S.dr==='rd'?`Read: precharge is off and WL is on. ${q?'C_BLB':'C_BL'} discharges through ${q?'M6 and M2':'M5 and M1'} while the other bitline stays high. The sense amp compares them and reads Q = ${q}.`:`Write ${S.dr}: BL = ${bl}, BLB = ${blb}. The access transistors overpower the inverter holding the old value, so Q = ${q}.`}
+$('wlb').onclick=()=>{S.wl^=1;if(S.wl&&(S.dr==='1'||S.dr==='0'))S.Q=+S.dr;draw()};
+$('pre').onclick=()=>{S.dr='pre';draw()};
+$('rd').onclick=()=>{S.dr='rd';draw()};
+['d1','d0'].forEach(i=>$(i).onclick=()=>{S.dr=i==='d1'?'1':'0';if(S.wl)S.Q=+S.dr;draw()});
+$('back').onclick=()=>$('stage').classList.remove('open');
+draw()})();
 // theme
 $('th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark',f=()=>{r.dataset.theme=d?'light':'dark'};document.startViewTransition?document.startViewTransition(f):f()};
 // circuit board background
